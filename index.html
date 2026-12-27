@@ -41,6 +41,8 @@
     box-shadow: 0 4px 20px rgba(0,0,0,0.3);
   }
   .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-tap { cursor: pointer; border-radius: 10px; padding: 2px 6px 2px 2px; transition: background 0.16s; }
+  .brand-tap:active { background: rgba(212,175,55,0.12); }
   .logo-badge {
     width: 38px; height: 38px; border-radius: 11px;
     background: var(--gold-grad); color: #14120c;
@@ -50,7 +52,7 @@
   }
   .logo-badge img { width: 100%; height: 100%; object-fit: contain; padding: 3px; background: #0c0c10; }
   .brand-title { font-weight: 800; font-size: 15px; line-height: 1.15; }
-  .brand-sub { font-size: 11px; color: var(--gold-soft); font-weight: 600; }
+  .brand-sub { font-size: 11px; color: var(--gold-soft); font-weight: 600; display: inline-flex; align-items: center; gap: 4px; }
   .icon-btn {
     border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
     height: 36px; min-width: 36px; padding: 0 11px; border-radius: 10px;
@@ -86,6 +88,7 @@
   }
   .input-box:focus-within { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(212,175,55,0.16); }
   .input-box.error { border-color: var(--danger); }
+  .input-box.readonly { opacity: 0.72; }
   .input-box input, .input-box textarea {
     width: 100%; border: none; outline: none; background: transparent;
     color: var(--text); font-size: 15px; font-family: inherit; padding: 12px 0;
@@ -123,7 +126,7 @@
     font-size: 12px; font-weight: 700; padding: 7px 12px; border-radius: 99px; cursor: pointer;
   }
 
-  /* LOCK SCREEN (GLASSMORPHISM + ROUND KEYPAD) */
+  /* LOCK SCREEN */
   #screen-pin.active { display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 20px 16px 32px; }
   .pin-card {
     width: 100%; max-width: 390px; text-align: center;
@@ -172,7 +175,7 @@
   .pill-link.gold { color: var(--gold-soft); border-color: rgba(212,175,55,0.4); }
   .footer-support { margin-top: 16px; font-size: 11px; color: var(--muted); text-align: center; opacity: 0.85; }
 
-  /* SHOP CATALOG (STICKY TABS + RESPONSIVE GRID) */
+  /* SHOP CATALOG */
   .sticky-controls {
     position: sticky; top: 62px; z-index: 35;
     background: rgba(12,12,16,0.9); backdrop-filter: blur(12px);
@@ -264,6 +267,8 @@
   .note-mini { width: 100%; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); border-radius: 9px; padding: 7px 10px; font-size: 12px; font-family: inherit; outline: none; }
   .quick-note-chips { display: flex; gap: 6px; flex-wrap: wrap; }
   .qn-chip { border: 1px solid var(--border); background: rgba(255,255,255,0.03); color: var(--muted); font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 99px; cursor: pointer; font-family: inherit; }
+  .check-row { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--gold-soft); margin: -6px 0 12px; cursor: pointer; }
+  .check-row input { width: 16px; height: 16px; accent-color: var(--gold); }
 
   .empty-state-center {
     min-height: 68vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -276,7 +281,7 @@
   }
   .cat-shortcuts { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 14px; }
 
-  /* MY ORDERS (TIMELINE + STATS + GRID) */
+  /* MY ORDERS */
   .stats-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 12px; }
   .stat-box { background: var(--surface-solid); border: 1px solid var(--border); border-radius: 12px; padding: 10px; text-align: center; }
   .stat-num { font-family: 'Inter',sans-serif; font-size: 20px; font-weight: 800; color: var(--gold-soft); }
@@ -308,6 +313,32 @@
   }
   .bottom-bar.show { display: flex; }
 
+  /* PROFILE / EDIT NAME BOTTOM SHEET */
+  .sheet-backdrop {
+    position: fixed; inset: 0; z-index: 85; background: rgba(0,0,0,0.72);
+    backdrop-filter: blur(6px); display: none; align-items: flex-end; justify-content: center;
+  }
+  .sheet-backdrop.open { display: flex; }
+  .sheet-box {
+    width: 100%; max-width: 460px; background: #16161c; border: 1px solid var(--border);
+    border-bottom: none; border-radius: 24px 24px 0 0; padding: 14px 18px 24px;
+    box-shadow: 0 -14px 40px rgba(0,0,0,0.6); animation: fadeIn 0.18s ease;
+  }
+  @media (min-width: 640px) {
+    .sheet-backdrop { align-items: center; padding: 16px; }
+    .sheet-box { border-bottom: 1px solid var(--border); border-radius: 22px; }
+  }
+  .sheet-handle { width: 42px; height: 4px; border-radius: 99px; background: rgba(255,255,255,0.2); margin: 0 auto 14px; }
+  .preview-badge {
+    display: flex; align-items: center; gap: 10px; background: var(--surface-2);
+    border: 1px solid var(--border); border-radius: 14px; padding: 10px 12px; margin-bottom: 14px;
+  }
+  .preview-avatar {
+    width: 40px; height: 40px; border-radius: 50%; background: rgba(212,175,55,0.16);
+    border: 1.5px solid var(--gold); color: var(--gold-soft); font-weight: 800; font-size: 16px;
+    display: grid; place-items: center; flex-shrink: 0;
+  }
+
   .modal { position: fixed; inset: 0; z-index: 80; background: rgba(0,0,0,0.94); display: none; flex-direction: column; padding: 14px; }
   .modal.open { display: flex; }
   .modal-head { display: flex; justify-content: space-between; align-items: center; color: #fff; margin-bottom: 12px; }
@@ -318,7 +349,7 @@
   .nav-arrow.left { left: 10px; } .nav-arrow.right { right: 10px; }
   .modal-foot { margin-top: 12px; max-width: 480px; width: 100%; margin-inline: auto; }
 
-  .toast { position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%); background: #1f1f26; color: #fff; border: 1px solid var(--border); padding: 10px 14px; border-radius: 12px; font-size: 12px; font-weight: 600; display: none; align-items: center; gap: 10px; z-index: 90; box-shadow: var(--shadow); max-width: 92%; }
+  .toast { position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%); background: #1f1f26; color: #fff; border: 1px solid var(--border); padding: 10px 14px; border-radius: 12px; font-size: 12px; font-weight: 600; display: none; align-items: center; gap: 10px; z-index: 95; box-shadow: var(--shadow); max-width: 92%; }
   .toast.show { display: flex; }
   .toast button { border: none; background: none; color: var(--gold-soft); font-weight: 800; cursor: pointer; font-family: inherit; }
   .confirm-box { text-align: center; padding: 34px 18px; max-width: 440px; margin: 0 auto; }
@@ -351,7 +382,7 @@
         </div>
         <div class="field">
           <label>🏪 नाम / दुकान का नाम</label>
-          <div class="input-box" id="box-su-name"><input id="su-name" type="text" placeholder="जैसे: शर्मा जनरल स्टोर" /></div>
+          <div class="input-box" id="box-su-name"><input id="su-name" type="text" maxlength="40" placeholder="जैसे: शर्मा जनरल स्टोर" /></div>
           <div class="err-msg" id="err-su-name">कम से कम 2 अक्षर का नाम लिखें</div>
         </div>
         <div class="field">
@@ -411,9 +442,12 @@
   <!-- PAGE 3: SHOP -->
   <section id="screen-shop" class="screen">
     <div class="topbar">
-      <div class="brand">
+      <div class="brand brand-tap" onclick="openProfileSheet()" title="नाम / प्रोफ़ाइल बदलें">
         <div class="logo-badge"><img src="icon.png" alt="R" onerror="this.remove();this.parentNode.textContent='R';"></div>
-        <div><div class="brand-title">R Group</div><div class="brand-sub" id="shop-user-name">● लाइव कैटलॉग</div></div>
+        <div>
+          <div class="brand-title">R Group</div>
+          <div class="brand-sub"><span id="shop-user-name">● लाइव कैटलॉग</span> <span style="opacity:0.75;">✏️</span></div>
+        </div>
       </div>
       <div style="display:flex; gap:8px;">
         <button class="icon-btn" onclick="goScreen('orders')" aria-label="Orders" title="मेरे ऑर्डर">📦</button>
@@ -487,7 +521,8 @@
       <div class="card">
         <div class="field"><label>📱 मोबाइल नंबर *</label><div class="input-box" id="box-co-mobile"><span class="prefix">+91</span><input id="co-mobile" type="tel" inputmode="numeric" maxlength="10" placeholder="10 अंक का नंबर" /></div><div class="err-msg" id="err-co-mobile">10 अंक का सही मोबाइल नंबर डालें</div></div>
         <div class="field"><label>📞 दूसरा नंबर (वैकल्पिक)</label><div class="input-box"><span class="prefix">+91</span><input id="co-alt" type="tel" inputmode="numeric" maxlength="10" placeholder="वैकल्पिक नंबर" /></div></div>
-        <div class="field"><label>🏪 नाम / दुकान का नाम *</label><div class="input-box" id="box-co-name"><input id="co-name" type="text" placeholder="दुकान या आपका नाम" /></div><div class="err-msg" id="err-co-name">नाम लिखना ज़रूरी है</div></div>
+        <div class="field"><label>🏪 नाम / दुकान का नाम *</label><div class="input-box" id="box-co-name"><input id="co-name" type="text" maxlength="40" placeholder="दुकान या आपका नाम" /></div><div class="err-msg" id="err-co-name">नाम लिखना ज़रूरी है</div></div>
+        <label class="check-row"><input type="checkbox" id="co-sync-name" checked /> ये नाम मेरे प्रोफ़ाइल में भी अपडेट करें</label>
         <div class="field"><label>📍 पूरा पता *</label><div class="input-box" id="box-co-addr"><textarea id="co-addr" placeholder="मकान/दुकान नं, गली, मोहल्ला, शहर"></textarea></div><div class="err-msg" id="err-co-addr">कम से कम 10 अक्षर का पूरा पता लिखें</div></div>
         <div class="field"><label>🏙️ लैंडमार्क / बाज़ार (वैकल्पिक)</label><div class="input-box"><input id="co-landmark" type="text" placeholder="जैसे: चौक के पास" /></div></div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
@@ -535,6 +570,48 @@
   </section>
 </div>
 
+<!-- EDIT NAME / PROFILE BOTTOM SHEET -->
+<div id="profile-sheet" class="sheet-backdrop" onclick="if(event.target===this)closeProfileSheet()">
+  <div class="sheet-box">
+    <div class="sheet-handle"></div>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <div style="font-size:16px; font-weight:800;">प्रोफ़ाइल / नाम बदलें</div>
+      <button class="icon-btn" style="height:32px; min-width:32px;" onclick="closeProfileSheet()">✕</button>
+    </div>
+    <div class="preview-badge">
+      <div class="preview-avatar" id="pf-prev-avatar">R</div>
+      <div>
+        <div style="font-size:14px; font-weight:800;" id="pf-prev-name">नाम</div>
+        <div style="font-size:11px; color:var(--muted);" id="pf-prev-sub">+91 •••••••••• • Verified</div>
+      </div>
+    </div>
+    <div class="field">
+      <label>🏪 नाम / दुकान का नाम</label>
+      <div class="input-box" id="box-pf-name">
+        <input id="pf-name" type="text" maxlength="40" placeholder="सही नाम लिखें (2–40 अक्षर)" oninput="updateProfilePreview()" />
+      </div>
+      <div class="err-msg" id="err-pf-name">कम से कम 2 अक्षर का सही नाम लिखें (सिर्फ़ नंबर नहीं)</div>
+      <div style="font-size:11px; color:var(--muted); margin-top:5px;">ये नाम आपके नए ऑर्डर और बिल पर दिखेगा।</div>
+    </div>
+    <div class="field">
+      <label>🏙️ शहर / बाज़ार (वैकल्पिक)</label>
+      <div class="input-box">
+        <input id="pf-city" type="text" maxlength="30" placeholder="जैसे: जलीलपुर, बलिया" />
+      </div>
+    </div>
+    <div class="field">
+      <label>📱 मोबाइल नंबर (लॉक 🔒)</label>
+      <div class="input-box readonly">
+        <input id="pf-mobile" type="text" readonly />
+      </div>
+    </div>
+    <div style="display:flex; gap:10px; margin-top:14px;">
+      <button class="btn-outline" style="flex:1;" onclick="closeProfileSheet()">रद्द करें</button>
+      <button id="btn-save-profile" class="btn-primary" style="flex:1.4;" onclick="saveProfileName()">💾 सेव करें</button>
+    </div>
+  </div>
+</div>
+
 <!-- GALLERY MODAL -->
 <div id="gallery-modal" class="modal">
   <div class="modal-head">
@@ -553,7 +630,7 @@
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
-import { getFirestore, collection, doc, setDoc, getDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+import { getFirestore, collection, doc, setDoc, getDoc, updateDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
 const WHATSAPP_NUMBER = "917654759543";
 const firebaseConfig = {
@@ -594,6 +671,8 @@ const $ = id => document.getElementById(id);
 const vibrate = (ms = 18) => { try { if (navigator.vibrate) navigator.vibrate(ms); } catch {} };
 const fmtPhone = m => m && m.length === 10 ? `+91 ${m.slice(0,5)} ${m.slice(5)}` : `+91 ${m||""}`;
 const getGreeting = () => { const h = new Date().getHours(); return h < 12 ? "सुप्रभात" : (h < 17 ? "नमस्ते" : "शुभ संध्या"); };
+const cleanName = raw => (raw || "").replace(/\s+/g, " ").trim().slice(0, 40);
+const isValidName = n => n.length >= 2 && !/^[0-9.\-_\s]+$/.test(n);
 
 onSnapshot(collection(db, "shop_products"), snap => {
   snap.forEach(d => {
@@ -645,10 +724,66 @@ window.goScreen = (name, fromBack = false) => {
   window.scrollTo({ top: 0, behavior: "instant" });
 };
 window.addEventListener("popstate", (e) => {
+  if ($("profile-sheet").classList.contains("open")) { $("profile-sheet").classList.remove("open"); return; }
   if ($("gallery-modal").classList.contains("open")) { $("gallery-modal").classList.remove("open"); return; }
   const target = (e.state && e.state.screen) || location.hash.replace("#","") || (state.user ? "pin" : "signup");
   window.goScreen(["signup","pin","shop","cart","checkout","orders"].includes(target) ? target : (state.user ? "shop" : "signup"), true);
 });
+
+// PROFILE / EDIT NAME SHEET
+window.openProfileSheet = () => {
+  if (!state.user) { goScreen("signup"); return; }
+  $("pf-name").value = state.user.name || "";
+  $("pf-city").value = state.user.city || "";
+  $("pf-mobile").value = fmtPhone(state.user.mobile) + " (Verified)";
+  $("box-pf-name").classList.remove("error"); $("err-pf-name").classList.remove("show");
+  updateProfilePreview();
+  $("profile-sheet").classList.add("open");
+  history.pushState({ sheet: true }, "", "#profile");
+  setTimeout(() => $("pf-name").focus(), 120);
+};
+window.closeProfileSheet = () => {
+  if ($("profile-sheet").classList.contains("open")) {
+    $("profile-sheet").classList.remove("open");
+    if (location.hash === "#profile") history.back();
+  }
+};
+window.updateProfilePreview = () => {
+  const n = cleanName($("pf-name").value) || "नाम";
+  $("pf-prev-name").textContent = n;
+  $("pf-prev-avatar").textContent = n[0].toUpperCase();
+  $("pf-prev-sub").textContent = state.user ? `${fmtPhone(state.user.mobile)} • Verified` : "";
+};
+window.saveProfileName = async () => {
+  if (!state.user) return;
+  const newName = cleanName($("pf-name").value);
+  const newCity = cleanName($("pf-city").value).slice(0, 30);
+  if (!isValidName(newName)) {
+    $("box-pf-name").classList.add("error"); $("err-pf-name").classList.add("show");
+    vibrate([30,40,30]); return;
+  }
+  const btn = $("btn-save-profile"); btn.disabled = true; btn.textContent = "सेव हो रहा है...";
+  const oldName = state.user.name || "";
+  const updatePayload = { name: newName, city: newCity, updatedAt: Date.now() };
+  if (oldName && oldName !== newName) updatePayload.oldName = oldName;
+
+  if (navigator.onLine) {
+    try { await setDoc(doc(db, "shop_users", state.user.mobile), updatePayload, { merge: true }); }
+    catch (e) { console.warn("Profile sync error:", e); }
+  } else {
+    showToast("ऑफ़लाइन मोड — लोकल में सेव हो गया");
+  }
+  state.user.name = newName;
+  state.user.city = newCity;
+  if (oldName && oldName !== newName) state.user.oldName = oldName;
+  localStorage.setItem("rg_user", JSON.stringify(state.user));
+  $("shop-user-name").textContent = newName;
+  if ($("co-name")) $("co-name").value = newName;
+  btn.disabled = false; btn.textContent = "💾 सेव करें";
+  vibrate(30);
+  closeProfileSheet();
+  showToast("✓ नाम अपडेट हो गया!");
+};
 
 window.toggleEye = (id, btn) => { const inp = $(id); const s = inp.type === "password"; inp.type = s ? "text" : "password"; btn.textContent = s ? "🙈" : "👁"; };
 $("su-mobile").addEventListener("input", e => { e.target.value = e.target.value.replace(/\D/g,"").slice(0,10); if (e.target.value.length === 10) $("su-name").focus(); });
@@ -657,16 +792,16 @@ $("su-pin2").addEventListener("input", e => { e.target.value = e.target.value.re
 const setErr = (b, e, on) => { $(b).classList.toggle("error", on); $(e).classList.toggle("show", on); };
 
 window.handleSignup = async () => {
-  const mobile = $("su-mobile").value.trim(), name = $("su-name").value.trim(), pin = $("su-pin").value.trim(), pin2 = $("su-pin2").value.trim();
+  const mobile = $("su-mobile").value.trim(), name = cleanName($("su-name").value), pin = $("su-pin").value.trim(), pin2 = $("su-pin2").value.trim();
   let ok = true;
   setErr("box-su-mobile","err-su-mobile", mobile.length !== 10); if (mobile.length !== 10) ok = false;
-  setErr("box-su-name","err-su-name", name.length < 2); if (name.length < 2) ok = false;
+  setErr("box-su-name","err-su-name", !isValidName(name)); if (!isValidName(name)) ok = false;
   setErr("box-su-pin","err-su-pin", pin.length !== 4); if (pin.length !== 4) ok = false;
   setErr("box-su-pin2","err-su-pin2", pin !== pin2); if (pin !== pin2) ok = false;
   if (!ok) { vibrate([30,40,30]); return; }
   const btn = $("btn-signup"); btn.disabled = true; btn.textContent = "सेव हो रहा है...";
   try { await setDoc(doc(db, "shop_users", mobile), { mobile, name, pin, blocked: false, createdAt: Date.now(), updatedAt: Date.now() }, { merge: true }); } catch {}
-  state.user = { mobile, name, pin }; localStorage.setItem("rg_user", JSON.stringify(state.user));
+  state.user = { mobile, name, pin, city: "" }; localStorage.setItem("rg_user", JSON.stringify(state.user));
   btn.disabled = false; btn.textContent = "रजिस्टर करें →";
   vibrate(30); showToast(`रजिस्ट्रेशन हो गया, ${name}!`); goScreen("shop");
 };
@@ -699,7 +834,11 @@ async function verifyPin() {
       if (snap.exists()) {
         const d = snap.data();
         if (d.blocked) { $("pin-status").textContent = "अकाउंट बंद है — संपर्क करें"; state.pinBuffer = ""; renderPinDots(); return; }
-        if (d.pin) { expected = d.pin; state.user.pin = d.pin; localStorage.setItem("rg_user", JSON.stringify(state.user)); }
+        if (d.pin) expected = d.pin;
+        if (d.name) state.user.name = d.name;
+        if (d.city !== undefined) state.user.city = d.city;
+        state.user.pin = expected;
+        localStorage.setItem("rg_user", JSON.stringify(state.user));
       }
     } catch {}
   }
@@ -873,19 +1012,32 @@ function setupCheckout() {
   const codes = Object.keys(state.cart), c = getCartBreakdown();
   $("co-summary-text").textContent = `कुल ${codes.length} आइटम (AJ:${c.AJ}, CS:${c.CS}, HA:${c.HA})`;
   $("co-items-list").innerHTML = codes.map(k => `• <strong>${k}</strong>${state.cart[k].note?" — "+state.cart[k].note:""}`).join("<br>");
-  if (state.user) { if (!$("co-mobile").value) $("co-mobile").value = state.user.mobile; if (!$("co-name").value) $("co-name").value = state.user.name; }
+  if (state.user) {
+    if (!$("co-mobile").value) $("co-mobile").value = state.user.mobile;
+    $("co-name").value = state.user.name || "";
+  }
   if (state.savedAddr) { $("co-addr").value = state.savedAddr.addr || ""; $("co-landmark").value = state.savedAddr.landmark || ""; $("co-pincode").value = state.savedAddr.pincode || ""; $("co-transport").value = state.savedAddr.transport || ""; }
 }
 window.toggleCoList = () => { const el = $("co-items-list"); const open = el.style.display === "block"; el.style.display = open ? "none" : "block"; $("co-toggle-btn").textContent = open ? "देखें" : "छुपाएं"; };
 window.placeOrder = async () => {
-  const mobile = $("co-mobile").value.replace(/\D/g,""), name = $("co-name").value.trim(), addr = $("co-addr").value.trim(), pincode = $("co-pincode").value.replace(/\D/g,"");
+  const mobile = $("co-mobile").value.replace(/\D/g,""), name = cleanName($("co-name").value), addr = $("co-addr").value.trim(), pincode = $("co-pincode").value.replace(/\D/g,"");
   let firstErr = null;
   setErr("box-co-mobile","err-co-mobile", mobile.length !== 10); if (mobile.length !== 10 && !firstErr) firstErr = "co-mobile";
-  setErr("box-co-name","err-co-name", name.length < 2); if (name.length < 2 && !firstErr) firstErr = "co-name";
+  setErr("box-co-name","err-co-name", !isValidName(name)); if (!isValidName(name) && !firstErr) firstErr = "co-name";
   setErr("box-co-addr","err-co-addr", addr.length < 10); if (addr.length < 10 && !firstErr) firstErr = "co-addr";
   setErr("box-co-pin","err-co-pin", pincode.length > 0 && pincode.length !== 6); if (pincode.length > 0 && pincode.length !== 6 && !firstErr) firstErr = "co-pincode";
   if (firstErr) { $(firstErr).scrollIntoView({ behavior:"smooth", block:"center" }); $(firstErr).focus(); vibrate([30,40,30]); return; }
   const btn = $("btn-place-order"); btn.disabled = true; btn.textContent = "ऑर्डर भेजा जा रहा है...";
+
+  // Sync changed name back to profile if checked
+  if (state.user && $("co-sync-name").checked && name !== state.user.name) {
+    const oldName = state.user.name || "";
+    try { await setDoc(doc(db, "shop_users", state.user.mobile), { name, oldName, updatedAt: Date.now() }, { merge: true }); } catch {}
+    state.user.oldName = oldName;
+    state.user.name = name;
+    localStorage.setItem("rg_user", JSON.stringify(state.user));
+  }
+
   const orderId = `RG-ORD-2026-${Math.floor(1000 + Math.random()*9000)}`;
   const addrObj = { addr, landmark: $("co-landmark").value.trim(), pincode, transport: $("co-transport").value.trim() };
   localStorage.setItem("rg_addr", JSON.stringify(addrObj)); state.savedAddr = addrObj;
