@@ -38,7 +38,7 @@ jobs:
       - name: Initialize Capacitor Android project
         run: |
           npm init -y
-          npm install @capacitor/core @capacitor/cli @capacitor/android @capacitor/app
+          npm install @capacitor/core @capacitor/cli @capacitor/android
           npx cap init "R Group" "com.rgroup.shop" --web-dir www
           npx cap add android
 
