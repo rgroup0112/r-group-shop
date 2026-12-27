@@ -223,7 +223,7 @@
           <div class="brand-sub">सिर्फ़ दुकानदारों के लिए</div>
         </div>
       </div>
-      <div class="step-pill">✨ नया अकाउंट बनाएं • 1 मिनट में</div>
+      <div class="step-pill">✨ एक बार रजिस्टर करें</div>
       <div class="card">
         <div class="field">
           <label>📱 मोबाइल नंबर</label>
@@ -257,13 +257,12 @@
           </div>
           <div class="err-msg" id="err-su-pin2">दोनों PIN एक जैसे होने चाहिए</div>
         </div>
-        <button id="btn-signup" class="btn-primary" onclick="handleSignup()">अकाउंट बनाएं →</button>
+        <button id="btn-signup" class="btn-primary" onclick="handleSignup()">रजिस्टर करें →</button>
         <div style="text-align:center; margin-top:14px;">
           <button class="link-btn" onclick="goScreen('pin')">पहले से अकाउंट है? PIN से लॉगिन करें</button>
         </div>
       </div>
       <div class="trust-row"><span>✓ सिर्फ़ होलसेल</span><span>✓ सुरक्षित लॉगिन</span><span>✓ सीधा ऑर्डर</span></div>
-      <p style="text-align:center; font-size:11px; color:var(--muted); margin-top:12px;">आपका नंबर सिर्फ़ ऑर्डर के लिए सुरक्षित है।</p>
     </div>
   </section>
 
@@ -287,10 +286,10 @@
         <button class="key-btn ghost" onclick="togglePinShow()" id="btn-show-pin">👁 दिखाएं</button><button class="key-btn" onclick="pressPin('0')">0</button><button class="key-btn" id="btn-bs" onclick="backspacePin()">⌫</button>
       </div>
       <div style="display:flex; flex-direction:column; gap:10px; align-items:center;">
-        <button class="link-btn" onclick="forgotPinWhatsApp()">PIN भूल गए? WhatsApp पर मदद लें</button>
+        <button class="link-btn" onclick="forgotPinWhatsApp()">PIN भूल गए?</button>
         <div style="display:flex; gap:16px; font-size:12px;">
           <button class="link-btn" style="color:var(--muted);" onclick="switchAccount()">दूसरा नंबर</button>
-          <button class="link-btn" style="color:var(--muted);" onclick="goScreen('signup')">नया अकाउंट बनाएं</button>
+          <button class="link-btn" style="color:var(--muted);" onclick="goScreen('signup')">नया रजिस्ट्रेशन</button>
         </div>
       </div>
     </div>
@@ -329,7 +328,7 @@
     </div>
   </section>
 
-  <!-- PAGE 4: CART (No legacy back button - mobile back works) -->
+  <!-- PAGE 4: CART -->
   <section id="screen-cart" class="screen">
     <div class="topbar">
       <div style="font-weight:800; font-size:15px;">आपका कार्ट</div>
@@ -342,7 +341,7 @@
     </div>
   </section>
 
-  <!-- PAGE 5: CHECKOUT (No legacy back button - mobile back works) -->
+  <!-- PAGE 5: CHECKOUT -->
   <section id="screen-checkout" class="screen">
     <div class="topbar">
       <div style="font-weight:800; font-size:15px;">डिलीवरी पता</div>
@@ -382,7 +381,7 @@
     </div>
   </section>
 
-  <!-- PAGE 6: MY ORDERS (Live Status Tracking) -->
+  <!-- PAGE 6: MY ORDERS -->
   <section id="screen-orders" class="screen">
     <div class="topbar">
       <div style="font-weight:800; font-size:15px;">📦 मेरे ऑर्डर</div>
@@ -548,6 +547,7 @@ $("su-pin2").addEventListener("input", e => { e.target.value = e.target.value.re
 
 function setErr(boxId, errId, on) { $(boxId).classList.toggle("error", on); $(errId).classList.toggle("show", on); }
 
+// === ONE-TIME REGISTRATION (SAVED PERMANENTLY IN FIREBASE + LOCAL) ===
 window.handleSignup = async () => {
   const mobile = $("su-mobile").value.trim();
   const name = $("su-name").value.trim();
@@ -563,12 +563,15 @@ window.handleSignup = async () => {
 
   const btn = $("btn-signup"); btn.disabled = true; btn.textContent = "सेव हो रहा है...";
   try {
-    await setDoc(doc(db, "shop_users", mobile), { mobile, name, pin, blocked: false, createdAt: Date.now() }, { merge: true });
+    await setDoc(doc(db, "shop_users", mobile), {
+      mobile, name, pin, blocked: false,
+      createdAt: Date.now(), updatedAt: Date.now()
+    }, { merge: true });
   } catch (e) { console.warn("User save offline:", e); }
   state.user = { mobile, name, pin };
   localStorage.setItem("rg_user", JSON.stringify(state.user));
-  btn.disabled = false; btn.textContent = "अकाउंट बनाएं →";
-  vibrate(30); showToast(`स्वागत है, ${name}!`); goScreen("shop");
+  btn.disabled = false; btn.textContent = "रजिस्टर करें →";
+  vibrate(30); showToast(`रजिस्ट्रेशन हो गया, ${name}!`); goScreen("shop");
 };
 
 function setupPinScreen() {
@@ -576,7 +579,7 @@ function setupPinScreen() {
   if (state.user) {
     $("pin-greeting").textContent = "स्वागत है, " + state.user.name;
     $("pin-avatar").textContent = state.user.name[0].toUpperCase();
-    $("pin-masked-mobile").textContent = `+91 ${state.user.mobile.slice(0,2)}••••${state.user.mobile.slice(-2)}`;
+    $("pin-masked-mobile").textContent = `+91 ${state.user.mobile}`;
   } else {
     $("pin-greeting").textContent = "R Group में लॉगिन करें";
     $("pin-avatar").textContent = "R";
@@ -618,8 +621,13 @@ async function verifyPin() {
 
 window.lockApp = () => goScreen("pin");
 window.switchAccount = () => { localStorage.removeItem("rg_user"); state.user = null; goScreen("signup"); };
-window.openWhatsAppHelp = () => window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("नमस्ते, मुझे R Group ऐप में मदद चाहिए।")}`, "_blank");
-window.forgotPinWhatsApp = () => window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`नमस्ते, मेरा R Group PIN भूल गया है। नंबर: ${state.user ? "+91"+state.user.mobile : ""}`)}`, "_blank");
+window.openWhatsAppHelp = () => window.open(`https://wa.me/${WHATSAPP_NUMBER}`, "_blank");
+// === SHORT, CLEAN WHATSAPP MESSAGE FOR PIN ===
+window.forgotPinWhatsApp = () => {
+  const num = state.user ? `+91${state.user.mobile}` : "";
+  const msg = encodeURIComponent(num ? `PIN: ${num}` : "PIN");
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
+};
 
 window.setCategory = (cat, el) => { state.cat = cat; document.querySelectorAll(".tab-pill").forEach(b => b.classList.remove("active")); el.classList.add("active"); renderShop(); };
 window.toggleAddedFilter = () => { state.onlyAdded = !state.onlyAdded; $("filter-added").classList.toggle("active", state.onlyAdded); renderShop(); };
@@ -757,7 +765,6 @@ window.placeOrder = async () => {
   updateCartUI(); vibrate(40);
 };
 
-// === RENDER MY ORDERS (LIVE STATUS) ===
 function renderMyOrders() {
   const wrap = $("orders-list-wrap");
   const myMobile = state.user ? state.user.mobile : null;
