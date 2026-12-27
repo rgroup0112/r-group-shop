@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>R Group Wholesale Shop</title>
+<title>R Group</title>
 <link rel="manifest" href="manifest.json" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -31,7 +31,7 @@
     background: var(--bg); color: var(--text); min-height: 100vh; overflow-x: hidden;
   }
   .app { max-width: 480px; margin: 0 auto; min-height: 100vh; position: relative; background: var(--bg); }
-  .screen { display: none; min-height: 100vh; padding-bottom: 96px; animation: fadeIn 0.22s ease; }
+  .screen { display: none; min-height: 100vh; padding-bottom: 96px; animation: fadeIn 0.2s ease; }
   .screen.active { display: block; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
   @keyframes shake { 0%,100%{transform:translateX(0)} 20%,60%{transform:translateX(-8px)} 40%,80%{transform:translateX(8px)} }
@@ -48,15 +48,16 @@
     width: 36px; height: 36px; border-radius: 10px;
     background: var(--gold-grad); color: #14120c;
     font-family: 'Inter',sans-serif; font-weight: 800; font-size: 16px;
-    display: grid; place-items: center; flex-shrink: 0;
+    display: grid; place-items: center; flex-shrink: 0; overflow: hidden;
   }
+  .logo-badge img { width: 100%; height: 100%; object-fit: contain; padding: 3px; background: #0f0f12; }
   .brand-title { font-weight: 800; font-size: 15px; line-height: 1.1; }
   .brand-sub { font-size: 11px; color: var(--gold-soft); font-weight: 600; }
   .icon-btn {
     border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
     height: 36px; min-width: 36px; padding: 0 10px; border-radius: 10px;
     font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center;
-    gap: 6px; cursor: pointer; position: relative;
+    gap: 5px; cursor: pointer; position: relative;
   }
   .cart-badge {
     position: absolute; top: -6px; right: -6px; background: var(--gold-grad); color: #111;
@@ -72,7 +73,7 @@
   }
   .card {
     background: var(--surface); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow);
+    border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow);
   }
   .field { margin-bottom: 14px; }
   .field label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
@@ -181,6 +182,10 @@
   .cart-info { flex: 1; min-width: 0; }
   .rm-btn { width: 32px; height: 32px; border-radius: 10px; border: 1px solid var(--border); background: var(--danger-bg); color: var(--danger); font-size: 18px; font-weight: 800; cursor: pointer; flex-shrink: 0; }
   .note-mini { width: 100%; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); border-radius: 9px; padding: 7px 10px; font-size: 12px; font-family: inherit; outline: none; }
+  .status-pill { font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 99px; border: 1px solid var(--border); background: var(--surface-2); }
+  .st-pending { color: var(--gold-soft); border-color: rgba(212,175,55,0.5); }
+  .st-packed { color: #38bdf8; border-color: rgba(56,189,248,0.5); }
+  .st-dispatched { color: var(--emerald); border-color: rgba(16,185,129,0.5); background: var(--emerald-bg); }
   .modal { position: fixed; inset: 0; z-index: 80; background: rgba(0,0,0,0.92); display: none; flex-direction: column; padding: 14px; }
   .modal.open { display: flex; }
   .modal-head { display: flex; justify-content: space-between; align-items: center; color: #fff; margin-bottom: 12px; }
@@ -212,9 +217,9 @@
     <button class="help-fab" onclick="openWhatsAppHelp()">? मदद</button>
     <div class="auth-wrap">
       <div class="brand" style="margin-bottom:18px;">
-        <div class="logo-badge">R</div>
+        <div class="logo-badge"><img src="icon.png" alt="R" onerror="this.remove();this.parentNode.textContent='R';"></div>
         <div>
-          <div class="brand-title">R Group Wholesale</div>
+          <div class="brand-title">R Group</div>
           <div class="brand-sub">सिर्फ़ दुकानदारों के लिए</div>
         </div>
       </div>
@@ -266,8 +271,8 @@
   <section id="screen-pin" class="screen">
     <div class="pin-wrap">
       <div class="brand" style="justify-content:center; margin-bottom:22px;">
-        <div class="logo-badge">R</div>
-        <div style="text-align:left;"><div class="brand-title">R Group Wholesale</div><div class="brand-sub">लॉक स्क्रीन</div></div>
+        <div class="logo-badge"><img src="icon.png" alt="R" onerror="this.remove();this.parentNode.textContent='R';"></div>
+        <div style="text-align:left;"><div class="brand-title">R Group</div><div class="brand-sub">लॉक स्क्रीन</div></div>
       </div>
       <div class="avatar" id="pin-avatar">R</div>
       <div style="font-size:16px; font-weight:800;" id="pin-greeting">स्वागत है</div>
@@ -295,13 +300,14 @@
   <section id="screen-shop" class="screen">
     <div class="topbar">
       <div class="brand">
-        <div class="logo-badge">R</div>
+        <div class="logo-badge"><img src="icon.png" alt="R" onerror="this.remove();this.parentNode.textContent='R';"></div>
         <div>
-          <div class="brand-title">R Group Shop</div>
+          <div class="brand-title">R Group</div>
           <div class="brand-sub" id="shop-user-name">● लाइव कैटलॉग</div>
         </div>
       </div>
-      <div style="display:flex; gap:8px;">
+      <div style="display:flex; gap:7px;">
+        <button class="icon-btn" onclick="goScreen('orders')" aria-label="Orders" title="मेरे ऑर्डर">📦</button>
         <button class="icon-btn" onclick="goScreen('cart')" aria-label="Cart">🛒 <span class="cart-badge" id="hdr-cart-count">0</span></button>
         <button class="icon-btn" onclick="lockApp()" title="Lock">🔒</button>
       </div>
@@ -323,10 +329,9 @@
     </div>
   </section>
 
-  <!-- PAGE 4: CART -->
+  <!-- PAGE 4: CART (No legacy back button - mobile back works) -->
   <section id="screen-cart" class="screen">
     <div class="topbar">
-      <button class="icon-btn" onclick="goScreen('shop')">← शॉप</button>
       <div style="font-weight:800; font-size:15px;">आपका कार्ट</div>
       <button class="icon-btn" style="color:var(--danger);" onclick="confirmClearCart()">सब हटाएं</button>
     </div>
@@ -337,10 +342,9 @@
     </div>
   </section>
 
-  <!-- PAGE 5: CHECKOUT -->
+  <!-- PAGE 5: CHECKOUT (No legacy back button - mobile back works) -->
   <section id="screen-checkout" class="screen">
     <div class="topbar">
-      <button class="icon-btn" onclick="goScreen('cart')">← कार्ट</button>
       <div style="font-weight:800; font-size:15px;">डिलीवरी पता</div>
       <div style="font-size:11px; color:var(--gold-soft); font-weight:700;">कार्ट ✓ • पता</div>
     </div>
@@ -368,13 +372,24 @@
     <div id="checkout-confirm-wrap" class="confirm-box" style="display:none;">
       <div class="check-circle">✓</div>
       <div style="font-size:20px; font-weight:800;">ऑर्डर मिल गया है!</div>
-      <div style="font-size:13px; color:var(--muted); margin-top:4px;">हम जल्द आपसे संपर्क करेंगे।</div>
+      <div style="font-size:13px; color:var(--muted); margin-top:4px;">आप 'मेरे ऑर्डर' में लाइव स्टेटस देख सकते हैं।</div>
       <div class="order-id-pill"><span id="confirm-order-id">RG-ORD-2026-0000</span><button class="link-btn" onclick="copyOrderId()">📋 कॉपी</button></div>
       <div style="display:flex; flex-direction:column; gap:10px; max-width:340px; margin:0 auto;">
         <button class="btn-emerald" onclick="sendOrderWhatsApp()">💬 WhatsApp पर भेजें</button>
+        <button class="btn-outline" onclick="goScreen('orders')">📦 ऑर्डर स्टेटस देखें</button>
         <button class="btn-primary" onclick="goScreen('shop')">नया ऑर्डर करें (शॉप)</button>
-        <button class="btn-outline" onclick="lockApp()">मुख्य स्क्रीन</button>
       </div>
+    </div>
+  </section>
+
+  <!-- PAGE 6: MY ORDERS (Live Status Tracking) -->
+  <section id="screen-orders" class="screen">
+    <div class="topbar">
+      <div style="font-weight:800; font-size:15px;">📦 मेरे ऑर्डर</div>
+      <div style="font-size:11px; color:var(--emerald); font-weight:700;">● लाइव अपडेट</div>
+    </div>
+    <div class="cart-pad" id="orders-list-wrap">
+      <div class="empty-box">ऑर्डर लोड हो रहे हैं...</div>
     </div>
   </section>
 </div>
@@ -401,8 +416,7 @@ import {
   getFirestore, collection, doc, setDoc, getDoc, onSnapshot
 } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
-// === Apna WhatsApp number yahan dalen (bina + ke) ===
-const WHATSAPP_NUMBER = "919999999999";
+const WHATSAPP_NUMBER = "917654759543";
 
 const firebaseConfig = {
   apiKey: "AIzaSyCf6Z19JOZbRgClrrTZtFtjDYK0Wp2dAmk",
@@ -435,14 +449,16 @@ let state = {
   cart: JSON.parse(localStorage.getItem("rg_cart") || "{}"),
   orderNote: localStorage.getItem("rg_order_note") || "",
   savedAddr: JSON.parse(localStorage.getItem("rg_addr") || "null"),
+  myOrderIds: JSON.parse(localStorage.getItem("rg_my_orders") || "[]"),
   cat: "AJ", onlyAdded: false, pinBuffer: "", showPin: false,
-  pinAttempts: 5, lockUntil: 0, lastOrder: null, modalCode: null, modalIdx: 0
+  pinAttempts: 5, lockUntil: 0, lastOrder: null, modalCode: null, modalIdx: 0,
+  allOrders: []
 };
 
 const $ = id => document.getElementById(id);
 const vibrate = (ms = 20) => { try { if (navigator.vibrate) navigator.vibrate(ms); } catch {} };
 
-// === REAL-TIME FIREBASE SYNC (shop_products) ===
+// === LIVE PRODUCTS SYNC ===
 onSnapshot(collection(db, "shop_products"), snap => {
   snap.forEach(d => {
     const data = d.data();
@@ -455,6 +471,14 @@ onSnapshot(collection(db, "shop_products"), snap => {
   });
   if ($("screen-shop").classList.contains("active")) renderShop();
   if ($("gallery-modal").classList.contains("open")) renderGallery();
+});
+
+// === LIVE ORDERS SYNC ===
+onSnapshot(collection(db, "shop_orders"), snap => {
+  const list = [];
+  snap.forEach(d => list.push({ id: d.id, ...d.data() }));
+  state.allOrders = list;
+  if ($("screen-orders").classList.contains("active")) renderMyOrders();
 });
 
 function updateOnline() { $("offlineBanner").classList.toggle("show", !navigator.onLine); }
@@ -479,7 +503,8 @@ function showToast(msg, actionLabel, actionFn) {
   toastTimer = setTimeout(() => $("toast").classList.remove("show"), 3600);
 }
 
-window.goScreen = (name) => {
+// === HARDWARE BACK BUTTON & HISTORY NAVIGATION ===
+window.goScreen = (name, fromBack = false) => {
   document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
   $("screen-" + name).classList.add("active");
   $("shop-bottom-bar").classList.toggle("show", name === "shop" && Object.keys(state.cart).length > 0);
@@ -488,8 +513,25 @@ window.goScreen = (name) => {
   if (name === "shop") { $("shop-user-name").textContent = state.user ? state.user.name : "● लाइव कैटलॉग"; renderShop(); updateCartUI(); }
   if (name === "cart") renderCart();
   if (name === "checkout") setupCheckout();
+  if (name === "orders") renderMyOrders();
+  if (!fromBack) {
+    history.pushState({ screen: name }, "", "#" + name);
+  }
   window.scrollTo({ top: 0, behavior: "instant" });
 };
+
+window.addEventListener("popstate", (e) => {
+  if ($("gallery-modal").classList.contains("open")) {
+    $("gallery-modal").classList.remove("open");
+    return;
+  }
+  const target = (e.state && e.state.screen) || (location.hash.replace("#","")) || (state.user ? "pin" : "signup");
+  if (["signup","pin","shop","cart","checkout","orders"].includes(target)) {
+    window.goScreen(target, true);
+  } else {
+    window.goScreen(state.user ? "shop" : "signup", true);
+  }
+});
 
 window.toggleEye = (id, btn) => {
   const inp = $(id); const show = inp.type === "password";
@@ -576,7 +618,7 @@ async function verifyPin() {
 
 window.lockApp = () => goScreen("pin");
 window.switchAccount = () => { localStorage.removeItem("rg_user"); state.user = null; goScreen("signup"); };
-window.openWhatsAppHelp = () => window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("नमस्ते, मुझे R Group Wholesale ऐप में मदद चाहिए।")}`, "_blank");
+window.openWhatsAppHelp = () => window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("नमस्ते, मुझे R Group ऐप में मदद चाहिए।")}`, "_blank");
 window.forgotPinWhatsApp = () => window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`नमस्ते, मेरा R Group PIN भूल गया है। नंबर: ${state.user ? "+91"+state.user.mobile : ""}`)}`, "_blank");
 
 window.setCategory = (cat, el) => { state.cat = cat; document.querySelectorAll(".tab-pill").forEach(b => b.classList.remove("active")); el.classList.add("active"); renderShop(); };
@@ -614,8 +656,18 @@ window.toggleCart = (code) => {
   saveCart(); renderShop(); updateGalleryBtn();
 };
 
-window.openGallery = (code) => { state.modalCode = code; state.modalIdx = 0; $("gallery-modal").classList.add("open"); renderGallery(); };
-window.closeGallery = () => $("gallery-modal").classList.remove("open");
+window.openGallery = (code) => {
+  state.modalCode = code; state.modalIdx = 0;
+  $("gallery-modal").classList.add("open");
+  history.pushState({ modal: true }, "", "#preview");
+  renderGallery();
+};
+window.closeGallery = () => {
+  if ($("gallery-modal").classList.contains("open")) {
+    $("gallery-modal").classList.remove("open");
+    if (location.hash === "#preview") history.back();
+  }
+};
 window.stepPhoto = (dir) => { const p = PRODUCTS.find(x => x.code === state.modalCode); const t = p.photos.length || 3; state.modalIdx = (state.modalIdx + dir + t) % t; renderGallery(); };
 function renderGallery() {
   const p = PRODUCTS.find(x => x.code === state.modalCode); if (!p) return;
@@ -693,6 +745,9 @@ window.placeOrder = async () => {
     await setDoc(doc(db, "shop_orders", orderId), state.lastOrder);
   } catch (e) { console.warn("Order save error:", e); }
 
+  state.myOrderIds.unshift(orderId);
+  localStorage.setItem("rg_my_orders", JSON.stringify(state.myOrderIds.slice(0, 50)));
+
   btn.disabled = false; btn.textContent = "✅ ऑर्डर पक्का करें";
   $("confirm-order-id").textContent = orderId;
   $("checkout-form-wrap").style.display = "none";
@@ -702,16 +757,51 @@ window.placeOrder = async () => {
   updateCartUI(); vibrate(40);
 };
 
+// === RENDER MY ORDERS (LIVE STATUS) ===
+function renderMyOrders() {
+  const wrap = $("orders-list-wrap");
+  const myMobile = state.user ? state.user.mobile : null;
+  const mine = state.allOrders.filter(o =>
+    state.myOrderIds.includes(o.orderId || o.id) || (myMobile && o.mobile === myMobile)
+  ).sort((a,b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+  if (!mine.length) {
+    wrap.innerHTML = `<div class="empty-box"><div style="font-size:40px; margin-bottom:10px;">📦</div><div style="font-size:15px; font-weight:700; color:var(--text);">अभी आपका कोई ऑर्डर नहीं है</div><div style="font-size:12px; margin-top:4px;">शॉप से सामान जोड़कर ऑर्डर करें</div><button class="btn-primary" style="margin-top:14px; max-width:220px; margin-inline:auto;" onclick="goScreen('shop')">शॉप पर जाएं →</button></div>`;
+    return;
+  }
+
+  wrap.innerHTML = mine.map(o => {
+    const st = o.status || "Pending";
+    const stClass = st === "Dispatched" ? "st-dispatched" : (st === "Packed" ? "st-packed" : "st-pending");
+    const stLabel = st === "Dispatched" ? "🚚 डिस्पैच हो गया" : (st === "Packed" ? "📦 पैक हो गया" : "⏳ पेंडिंग (प्रोसेस में)");
+    const items = (o.items || []).map(i => `• <b>${i.code}</b>${i.note ? " ("+i.note+")" : ""}`).join("<br>");
+    return `<div class="card" style="margin-bottom:12px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+        <strong style="font-family:'Inter',sans-serif; color:var(--gold-soft); font-size:13px;">${o.orderId || o.id}</strong>
+        <span class="status-pill ${stClass}">${stLabel}</span>
+      </div>
+      <div style="font-size:11px; color:var(--muted); margin-bottom:8px;">${o.time || ""}</div>
+      <div style="font-size:12px; background:var(--surface-2); padding:9px 10px; border-radius:10px; margin-bottom:8px; line-height:1.5;">
+        ${items || "कोई आइटम नहीं"}
+        ${o.orderNote ? `<div style="margin-top:6px; color:var(--gold-soft);">नोट: ${o.orderNote}</div>` : ""}
+      </div>
+      <div style="font-size:11px; color:var(--muted);">${o.addr || ""} ${o.pincode || ""}</div>
+    </div>`;
+  }).join("");
+}
+
 window.copyOrderId = () => { navigator.clipboard?.writeText($("confirm-order-id").textContent); showToast("Order ID कॉपी हो गया"); };
 window.sendOrderWhatsApp = () => {
   if (!state.lastOrder) return;
   const o = state.lastOrder;
   const itemsText = o.items.map(i => `• ${i.code}${i.note ? " ("+i.note+")" : ""}`).join("\n");
-  const msg = encodeURIComponent(`*नया ऑर्डर — R Group Wholesale*\nOrder ID: ${o.orderId}\nनाम: ${o.name}\nमोबाइल: +91${o.mobile}${o.alt?" / +91"+o.alt:""}\nपता: ${o.addr}${o.landmark?", "+o.landmark:""}${o.pincode?" - "+o.pincode:""}\n${o.transport?"ट्रांसपोर्ट: "+o.transport+"\n":""}\n*आइटम (${o.items.length}):*\n${itemsText}${o.orderNote?"\n\nनोट: "+o.orderNote:""}`);
+  const msg = encodeURIComponent(`*नया ऑर्डर — R Group*\nOrder ID: ${o.orderId}\nनाम: ${o.name}\nमोबाइल: +91${o.mobile}${o.alt?" / +91"+o.alt:""}\nपता: ${o.addr}${o.landmark?", "+o.landmark:""}${o.pincode?" - "+o.pincode:""}\n${o.transport?"ट्रांसपोर्ट: "+o.transport+"\n":""}\n*आइटम (${o.items.length}):*\n${itemsText}${o.orderNote?"\n\nनोट: "+o.orderNote:""}`);
   window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
 };
 
-if (state.user) goScreen("pin"); else goScreen("signup");
+const initial = state.user ? "pin" : "signup";
+history.replaceState({ screen: initial }, "", "#" + initial);
+window.goScreen(initial, true);
 </script>
 </body>
 </html>
