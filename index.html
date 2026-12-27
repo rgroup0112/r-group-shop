@@ -32,7 +32,6 @@
     color: var(--text); min-height: 100vh; overflow-x: hidden;
     transition: background-color 0.25s ease, color 0.25s ease;
   }
-  /* SPLASH SCREEN */
   #splash {
     position: fixed; inset: 0; z-index: 200;
     background: #0c0c10; background-image: radial-gradient(circle at 50% 42%, rgba(212,175,55,0.18), transparent 50%);
@@ -109,6 +108,12 @@
   .err-msg.show { display: block; }
   .warn-msg { color: var(--gold-soft); font-size: 11px; margin-top: 4px; font-weight: 600; display: none; }
   .warn-msg.show { display: block; }
+  .found-banner {
+    display: none; margin-top: 8px; padding: 10px 12px; border-radius: 12px;
+    background: var(--emerald-bg); border: 1px solid var(--emerald); color: var(--emerald);
+    font-size: 12px; font-weight: 700;
+  }
+  .found-banner.show { display: block; }
   .eye-btn { border: none; background: none; color: var(--muted); font-size: 16px; cursor: pointer; padding: 4px; }
   .btn-primary { width: 100%; border: none; border-radius: 12px; padding: 12px 16px; background: var(--gold-grad); color: #14120c; font-size: 14px; font-weight: 800; font-family: inherit; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; }
   .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
@@ -183,7 +188,7 @@
   .qty-btn { width: 32px; height: 32px; border: none; background: transparent; color: var(--emerald); font-size: 18px; font-weight: 800; cursor: pointer; }
   .qty-val { font-size: 12px; font-weight: 800; color: var(--emerald); }
 
-  /* INVESTMENT BANNER IN SHOP */
+  /* INVESTMENT MODE */
   .invest-banner {
     margin: 6px 14px 18px; padding: 16px; border-radius: 16px; cursor: pointer;
     background: linear-gradient(135deg, rgba(212,175,55,0.18), rgba(24,24,30,0.95));
@@ -191,20 +196,12 @@
     box-shadow: var(--shadow);
   }
   body.light-mode .invest-banner { background: linear-gradient(135deg, rgba(212,175,55,0.22), #ffffff); }
-
-  /* INVESTMENT MODE */
   .prop-grid { display: grid; grid-template-columns: 1fr; gap: 14px; padding: 14px; }
   @media (min-width: 680px) { .prop-grid { grid-template-columns: repeat(2,1fr); gap: 16px; } }
-  .prop-card {
-    background: var(--surface-solid); border: 1px solid var(--border); border-radius: 18px;
-    overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column;
-  }
+  .prop-card { background: var(--surface-solid); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; }
   .prop-img { position: relative; aspect-ratio: 16/10; background: var(--surface-2); display: grid; place-items: center; overflow: hidden; cursor: pointer; }
   .prop-img img { width: 100%; height: 100%; object-fit: cover; }
-  .prop-status {
-    position: absolute; top: 10px; left: 10px; font-size: 10px; font-weight: 800;
-    padding: 4px 10px; border-radius: 99px; color: #fff; background: var(--emerald);
-  }
+  .prop-status { position: absolute; top: 10px; left: 10px; font-size: 10px; font-weight: 800; padding: 4px 10px; border-radius: 99px; color: #fff; background: var(--emerald); }
   .prop-status.few { background: #f59e0b; color: #111; }
   .prop-status.sold { background: var(--danger); }
   .prop-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
@@ -274,7 +271,7 @@
   .bottom-bar { position: fixed; bottom: 60px; left: 50%; transform: translateX(-50%); width: 100%; max-width: 960px; z-index: 45; padding: 9px 14px; background: var(--surface); border-top: 1px solid var(--border); backdrop-filter: blur(12px); display: none; align-items: center; justify-content: space-between; gap: 12px; }
   .bottom-bar.show { display: flex; }
 
-  /* PROFILE SHEET & PROPERTY DETAIL MODAL */
+  /* SHEETS & MODALS */
   .sheet-backdrop { position: fixed; inset: 0; z-index: 85; background: rgba(0,0,0,0.74); backdrop-filter: blur(6px); display: none; align-items: flex-end; justify-content: center; }
   .sheet-backdrop.open { display: flex; }
   .sheet-box { width: 100%; max-width: 520px; max-height: 92vh; overflow-y: auto; background: var(--surface-solid); border: 1px solid var(--border); border-bottom: none; border-radius: 24px 24px 0 0; padding: 14px 18px 24px; }
@@ -283,7 +280,6 @@
   .preview-badge { display: flex; align-items: center; gap: 10px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 10px 12px; margin-bottom: 14px; }
   .preview-avatar { width: 40px; height: 40px; border-radius: 50%; background: rgba(212,175,55,0.16); border: 1.5px solid var(--gold); color: var(--gold-soft); font-weight: 800; font-size: 16px; display: grid; place-items: center; flex-shrink: 0; }
 
-  /* GALLERY MODAL */
   .modal { position: fixed; inset: 0; z-index: 90; background: rgba(0,0,0,0.95); display: none; flex-direction: column; padding: 14px; }
   .modal.open { display: flex; }
   .modal-head { display: flex; justify-content: space-between; align-items: center; color: #fff; margin-bottom: 10px; }
@@ -311,7 +307,6 @@
 </style>
 </head>
 <body>
-<!-- BRANDED SPLASH SCREEN -->
 <div id="splash">
   <div class="splash-logo"><img src="icon.png" alt="R" onerror="this.remove();this.parentNode.textContent='R';"></div>
   <div class="splash-title">R Group</div>
@@ -334,7 +329,15 @@
       </div>
       <div class="step-pill">✨ एक बार रजिस्टर करें</div>
       <div class="card">
-        <div class="field"><label>📱 मोबाइल नंबर</label><div class="input-box" id="box-su-mobile"><span class="prefix">+91</span><input id="su-mobile" type="tel" inputmode="numeric" maxlength="10" placeholder="10 अंक का नंबर" /></div><div class="err-msg" id="err-su-mobile">10 अंक का सही मोबाइल नंबर डालें</div></div>
+        <div class="field">
+          <label>📱 मोबाइल नंबर</label>
+          <div class="input-box" id="box-su-mobile"><span class="prefix">+91</span><input id="su-mobile" type="tel" inputmode="numeric" maxlength="10" placeholder="10 अंक का नंबर" /></div>
+          <div class="err-msg" id="err-su-mobile">10 अंक का सही मोबाइल नंबर डालें</div>
+          <div id="su-existing-banner" class="found-banner">
+            <div id="su-existing-text">यह नंबर पहले से रजिस्टर है!</div>
+            <button type="button" class="btn-emerald" style="margin-top:8px; padding:8px 12px; font-size:12px;" onclick="useExistingAccount()">सीधे PIN से लॉगिन करें →</button>
+          </div>
+        </div>
         <div class="field"><label>🏪 नाम / दुकान का नाम</label><div class="input-box" id="box-su-name"><input id="su-name" type="text" maxlength="40" placeholder="जैसे: शर्मा जनरल स्टोर" /></div><div class="err-msg" id="err-su-name">कम से कम 2 अक्षर का नाम लिखें</div></div>
         <div class="field"><label>🔒 4-अंक का PIN बनाएं</label><div class="input-box" id="box-su-pin"><input id="su-pin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" /><button type="button" class="eye-btn" onclick="toggleEye('su-pin', this)">👁</button></div><div class="err-msg" id="err-su-pin">सही 4 अंक का PIN डालें</div><div class="warn-msg" id="warn-su-pin">कमज़ोर PIN है — थोड़ा अलग नंबर चुनें</div></div>
         <div class="field"><label>🔁 PIN दोबारा डालें</label><div class="input-box" id="box-su-pin2"><input id="su-pin2" type="password" inputmode="numeric" maxlength="4" placeholder="••••" /><button type="button" class="eye-btn" onclick="toggleEye('su-pin2', this)">👁</button></div><div class="err-msg" id="err-su-pin2">दोनों PIN एक जैसे होने चाहिए</div></div>
@@ -345,30 +348,48 @@
     </div>
   </section>
 
-  <!-- PAGE 2: PIN LOGIN -->
+  <!-- PAGE 2: PIN LOGIN (With Direct Number Lookup if Reinstalled) -->
   <section id="screen-pin" class="screen">
     <div class="pin-card">
       <div class="brand" style="justify-content:center; margin-bottom:18px;">
         <div class="logo-badge"><img src="icon.png" alt="R" onerror="this.remove();this.parentNode.textContent='R';"></div>
         <div style="text-align:left;"><div class="brand-title">R Group</div><div class="brand-sub">Verified Wholesale Partner</div></div>
       </div>
-      <div class="avatar-wrap"><div class="avatar" id="pin-avatar">R</div><span class="live-dot-avatar"></span></div>
-      <div style="font-size:16px; font-weight:800;" id="pin-greeting">स्वागत है</div>
-      <div style="font-size:13px; color:var(--muted); margin-top:2px; font-family:'Inter',sans-serif;" id="pin-masked-mobile">+91 ••••••••••</div>
-      <div class="live-pill"><span class="pulse-dot"></span> Live Connected</div>
-      <div class="pin-dots" id="pin-dots"><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div></div>
-      <div class="pin-text-preview" id="pin-preview"></div>
-      <div style="font-size:12px; min-height:18px; color:var(--danger); font-weight:600;" id="pin-status"></div>
-      <div class="keypad">
-        <button class="key-btn" onclick="pressPin('1')">1</button><button class="key-btn" onclick="pressPin('2')">2</button><button class="key-btn" onclick="pressPin('3')">3</button>
-        <button class="key-btn" onclick="pressPin('4')">4</button><button class="key-btn" onclick="pressPin('5')">5</button><button class="key-btn" onclick="pressPin('6')">6</button>
-        <button class="key-btn" onclick="pressPin('7')">7</button><button class="key-btn" onclick="pressPin('8')">8</button><button class="key-btn" onclick="pressPin('9')">9</button>
-        <button class="key-btn ghost" onclick="togglePinShow()" id="btn-show-pin">👁</button><button class="key-btn" onclick="pressPin('0')">0</button><button class="key-btn ghost" onclick="backspacePin()">⌫</button>
+
+      <!-- DIRECT NUMBER LOOKUP BOX (Shown when state.user is empty) -->
+      <div id="pin-lookup-box" style="display:none; text-align:left; margin:10px 0 14px;">
+        <div style="font-size:15px; font-weight:800; text-align:center; margin-bottom:4px;">अपना रजिस्टर नंबर डालें</div>
+        <div style="font-size:12px; color:var(--muted); text-align:center; margin-bottom:14px;">आपका नाम और कार्ट का सामान अपने-आप वापस आ जाएगा</div>
+        <div class="field">
+          <div class="input-box" id="box-lu-mobile"><span class="prefix">+91</span><input id="lu-mobile" type="tel" inputmode="numeric" maxlength="10" placeholder="10 अंक का मोबाइल नंबर" /></div>
+          <div class="err-msg" id="err-lu-mobile">यह नंबर रजिस्टर नहीं मिला</div>
+        </div>
+        <button id="btn-lookup" class="btn-primary" onclick="lookupAccountByNumber()">आगे बढ़ें (PIN डालें) →</button>
+        <div style="text-align:center; margin-top:14px;">
+          <button class="pill-link" onclick="goScreen('signup')">नया रजिस्ट्रेशन करें</button>
+        </div>
       </div>
-      <div class="pin-links-row">
-        <button class="pill-link gold" onclick="forgotPinWhatsApp()">PIN भूल गए?</button>
-        <button class="pill-link" onclick="switchAccount()">⇄ दूसरा नंबर</button>
-        <button class="pill-link" onclick="goScreen('signup')">नया रजिस्ट्रेशन</button>
+
+      <!-- KEYPAD BOX (Shown when state.user is loaded) -->
+      <div id="pin-keypad-wrap">
+        <div class="avatar-wrap"><div class="avatar" id="pin-avatar">R</div><span class="live-dot-avatar"></span></div>
+        <div style="font-size:16px; font-weight:800;" id="pin-greeting">स्वागत है</div>
+        <div style="font-size:13px; color:var(--muted); margin-top:2px; font-family:'Inter',sans-serif;" id="pin-masked-mobile">+91 ••••••••••</div>
+        <div class="live-pill"><span class="pulse-dot"></span> Live Connected</div>
+        <div class="pin-dots" id="pin-dots"><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div></div>
+        <div class="pin-text-preview" id="pin-preview"></div>
+        <div style="font-size:12px; min-height:18px; color:var(--danger); font-weight:600;" id="pin-status"></div>
+        <div class="keypad">
+          <button class="key-btn" onclick="pressPin('1')">1</button><button class="key-btn" onclick="pressPin('2')">2</button><button class="key-btn" onclick="pressPin('3')">3</button>
+          <button class="key-btn" onclick="pressPin('4')">4</button><button class="key-btn" onclick="pressPin('5')">5</button><button class="key-btn" onclick="pressPin('6')">6</button>
+          <button class="key-btn" onclick="pressPin('7')">7</button><button class="key-btn" onclick="pressPin('8')">8</button><button class="key-btn" onclick="pressPin('9')">9</button>
+          <button class="key-btn ghost" onclick="togglePinShow()" id="btn-show-pin">👁</button><button class="key-btn" onclick="pressPin('0')">0</button><button class="key-btn ghost" onclick="backspacePin()">⌫</button>
+        </div>
+        <div class="pin-links-row">
+          <button class="pill-link gold" onclick="forgotPinWhatsApp()">PIN भूल गए?</button>
+          <button class="pill-link" onclick="switchAccount()">⇄ दूसरा नंबर</button>
+          <button class="pill-link" onclick="goScreen('signup')">नया रजिस्ट्रेशन</button>
+        </div>
       </div>
     </div>
     <div class="footer-support">R Group Wholesale • Help: +91 76547 59543</div>
@@ -416,7 +437,6 @@
     <div class="result-meta"><span id="shop-result-count">20 आइटम</span><span>R Group Wholesale</span></div>
     <div class="grid" id="shop-grid"></div>
 
-    <!-- INVESTMENT BANNER CARD AT BOTTOM OF CATALOG -->
     <div class="invest-banner" onclick="switchToInvestment()">
       <div>
         <div style="font-size:11px; font-weight:800; color:var(--gold-soft); margin-bottom:2px;">🏢 R GROUP PROPERTY</div>
@@ -436,7 +456,7 @@
     </div>
   </section>
 
-  <!-- PAGE 3B: INVESTMENT MODE (R Group - Lucknow Property Investment) -->
+  <!-- PAGE 3B: INVESTMENT MODE -->
   <section id="screen-invest" class="screen">
     <div class="topbar">
       <div class="brand">
@@ -545,7 +565,6 @@
   </section>
 </div>
 
-<!-- BOTTOM NAV (Only in Shop/Cart/Checkout/Orders) -->
 <nav id="bottom-nav" class="bottom-nav">
   <button class="bnav-btn active" data-nav="shop" onclick="goScreen('shop')"><span class="ico">🏪</span><span>शॉप</span></button>
   <button class="bnav-btn" data-nav="cart" onclick="goScreen('cart')"><span class="ico">🛒</span><span>कार्ट</span><span id="bnav-cart-badge" class="bnav-dot">0</span></button>
@@ -597,7 +616,7 @@
   </div>
 </div>
 
-<!-- GALLERY MODAL (Products & Property Photos) -->
+<!-- GALLERY MODAL -->
 <div id="gallery-modal" class="modal">
   <div class="modal-head">
     <div><div id="gm-code" style="font-family:'Inter',sans-serif; font-weight:800; font-size:16px;">AJ-01</div><div id="gm-cat" style="font-size:11px; color:#c8c2b4;">फ़ोटो 1/3</div></div>
@@ -659,7 +678,7 @@ let state = {
   orderNote: localStorage.getItem("rg_order_note") || "",
   savedAddr: JSON.parse(localStorage.getItem("rg_addr") || "null"),
   myOrderIds: JSON.parse(localStorage.getItem("rg_my_orders") || "[]"),
-  holidayMode: false, properties: [],
+  holidayMode: false, properties: [], foundExistingUser: null,
   cat: "AJ", filters: { added: false, wish: false, new: false, instock: false },
   orderFilter: "ALL", pinBuffer: "", showPin: false,
   pinAttempts: 5, lockUntil: 0, lastOrder: null,
@@ -681,7 +700,40 @@ function applyTheme() {
 window.toggleTheme = () => { state.theme = state.theme === "light" ? "dark" : "light"; localStorage.setItem("rg_theme", state.theme); applyTheme(); };
 applyTheme();
 
-// === 1. LIVE SHOP PRODUCTS SYNC (Auto-remove from cart when inStock === false) ===
+// === CLOUD CART & WISHLIST SYNC ===
+let cloudSyncTimer;
+function syncCartToCloud() {
+  if (!state.user || !state.user.mobile || !navigator.onLine) return;
+  clearTimeout(cloudSyncTimer);
+  cloudSyncTimer = setTimeout(async () => {
+    try {
+      await setDoc(doc(db, "shop_users", state.user.mobile), {
+        cart: state.cart,
+        wish: state.wish,
+        orderNote: state.orderNote,
+        cartUpdatedAt: Date.now()
+      }, { merge: true });
+    } catch {}
+  }, 450);
+}
+
+function restoreCloudData(userData) {
+  if (userData.cart && typeof userData.cart === "object") {
+    state.cart = { ...userData.cart, ...state.cart };
+    localStorage.setItem("rg_cart", JSON.stringify(state.cart));
+  }
+  if (Array.isArray(userData.wish)) {
+    state.wish = Array.from(new Set([...userData.wish, ...state.wish]));
+    localStorage.setItem("rg_wish", JSON.stringify(state.wish));
+  }
+  if (typeof userData.orderNote === "string" && !state.orderNote) {
+    state.orderNote = userData.orderNote;
+    localStorage.setItem("rg_order_note", state.orderNote);
+  }
+  updateCartUI();
+}
+
+// === LIVE LISTENERS ===
 onSnapshot(collection(db, "shop_products"), snap => {
   let cartRemoved = false;
   snap.forEach(d => {
@@ -709,28 +761,22 @@ onSnapshot(collection(db, "shop_products"), snap => {
   if ($("gallery-modal").classList.contains("open") && !state.modalIsProp) renderGallery();
 });
 
-// === 2. LIVE ORDERS SYNC ===
 onSnapshot(collection(db, "shop_orders"), snap => {
   const list = []; snap.forEach(d => list.push({ id: d.id, ...d.data() }));
   state.allOrders = list;
   if ($("screen-orders").classList.contains("active")) renderMyOrders();
 });
 
-// === 3. LIVE APP SETTINGS (admin.html v2.3: banner & holidayMode docs) ===
 onSnapshot(doc(db, "app_settings", "banner"), snap => {
   const nb = $("noticeBar");
-  if (snap.exists() && snap.data().active && snap.data().text) {
-    nb.textContent = snap.data().text; nb.classList.add("show");
-  } else {
-    nb.classList.remove("show");
-  }
+  if (snap.exists() && snap.data().active && snap.data().text) { nb.textContent = snap.data().text; nb.classList.add("show"); }
+  else nb.classList.remove("show");
 });
 onSnapshot(doc(db, "app_settings", "holidayMode"), snap => {
   state.holidayMode = snap.exists() && !!snap.data().active;
   $("holidayBar").classList.toggle("show", state.holidayMode);
 });
 
-// === 4. LIVE PROPERTIES SYNC (Investment Mode) ===
 onSnapshot(collection(db, "properties"), snap => {
   const list = []; snap.forEach(d => list.push({ id: d.id, ...d.data() }));
   list.sort((a,b) => (b.updatedAt || 0) - (a.updatedAt || 0));
@@ -754,7 +800,7 @@ function showToast(msg, actionLabel, actionFn) {
 }
 window.copyText = (txt) => { navigator.clipboard?.writeText(txt); showToast("कॉपी हो गया: " + txt); };
 
-// === NAVIGATION & DIRECT EXIT BACK BUTTON LOGIC ===
+// === NAVIGATION ===
 window.goScreen = (name, fromBack = false, replace = false) => {
   document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
   $("screen-" + name).classList.add("active");
@@ -774,13 +820,8 @@ window.goScreen = (name, fromBack = false, replace = false) => {
   window.scrollTo({ top: 0, behavior: "instant" });
 };
 
-// Switch to Investment using history.replaceState so back button exits app directly
-window.switchToInvestment = () => {
-  window.goScreen("invest", false, true);
-};
-window.switchToShop = () => {
-  window.goScreen("shop", false, true);
-};
+window.switchToInvestment = () => window.goScreen("invest", false, true);
+window.switchToShop = () => window.goScreen("shop", false, true);
 
 window.addEventListener("popstate", (e) => {
   if ($("gallery-modal").classList.contains("open")) { $("gallery-modal").classList.remove("open"); return; }
@@ -790,7 +831,7 @@ window.addEventListener("popstate", (e) => {
   window.goScreen(["signup","pin","shop","invest","cart","checkout","orders"].includes(target) ? target : (state.user ? "shop" : "signup"), true);
 });
 
-// === INVESTMENT MODE RENDER & DETAIL MODAL ===
+// === INVESTMENT MODE ===
 function renderProperties() {
   const wrap = $("properties-list");
   if (!state.properties.length) {
@@ -834,14 +875,11 @@ function renderProperties() {
 }
 
 window.openPropSheet = (id) => {
-  const p = state.properties.find(x => x.id === id);
-  if (!p) return;
+  const p = state.properties.find(x => x.id === id); if (!p) return;
   const photos = Array.isArray(p.photos) ? p.photos.filter(Boolean) : [];
   $("pd-title").textContent = p.title || "लखनऊ प्राइम प्लॉट";
   $("pd-loc").textContent = `📍 ${p.location || "लखनऊ"}`;
-  $("pd-photos").innerHTML = photos.length
-    ? photos.map((u, i) => `<img src="${u}" onclick="openPropGallery('${p.id}', ${i})" style="width:140px; height:96px; object-fit:cover; border-radius:12px; border:1px solid var(--border); flex-shrink:0; cursor:pointer;" />`).join("")
-    : "";
+  $("pd-photos").innerHTML = photos.length ? photos.map((u, i) => `<img src="${u}" onclick="openPropGallery('${p.id}', ${i})" style="width:140px; height:96px; object-fit:cover; border-radius:12px; border:1px solid var(--border); flex-shrink:0; cursor:pointer;" />`).join("") : "";
   const partner = p.partner || "राजधानी ग्रुप, लखनऊ";
   $("pd-details").innerHTML = `
     <div class="detail-row"><span>रेट</span><strong style="color:var(--gold-soft);">${p.rate || "-"}</strong></div>
@@ -854,8 +892,7 @@ window.openPropSheet = (id) => {
   `;
   $("pd-plan").innerHTML = `<strong>💳 पेमेंट प्लान:</strong><br>${p.paymentPlan || "विस्तार जानकारी के लिए WhatsApp या कॉल करें।"}`;
   const mapsBtn = $("pd-maps");
-  if (p.mapsUrl) { mapsBtn.href = p.mapsUrl; mapsBtn.style.display = "inline-flex"; }
-  else { mapsBtn.style.display = "none"; }
+  if (p.mapsUrl) { mapsBtn.href = p.mapsUrl; mapsBtn.style.display = "inline-flex"; } else mapsBtn.style.display = "none";
   $("pd-wa").onclick = () => {
     const msg = encodeURIComponent(`नमस्ते, मुझे लखनऊ प्रॉपर्टी "${p.title || ""}" (${p.location || ""}) के बारे में डिटेल चाहिए / साइट विज़िट बुक करनी है।`);
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
@@ -863,29 +900,14 @@ window.openPropSheet = (id) => {
   $("prop-sheet").classList.add("open");
   history.pushState({ propModal: true }, "", "#property");
 };
-
-window.closePropSheet = () => {
-  if ($("prop-sheet").classList.contains("open")) {
-    $("prop-sheet").classList.remove("open");
-    if (location.hash === "#property") history.back();
-  }
-};
-
+window.closePropSheet = () => { if ($("prop-sheet").classList.contains("open")) { $("prop-sheet").classList.remove("open"); if (location.hash === "#property") history.back(); } };
 window.openPropGallery = (id, idx = 0) => {
-  const p = state.properties.find(x => x.id === id);
-  if (!p) return;
-  const photos = Array.isArray(p.photos) ? p.photos.filter(Boolean) : [];
-  if (!photos.length) return;
-  state.modalIsProp = true;
-  state.modalCode = null;
-  state.modalPhotos = photos;
-  state.modalTitle = p.title || "प्रॉपर्टी फ़ोटो";
-  state.modalSub = p.location || "लखनऊ";
-  state.modalIdx = idx;
-  $("gm-foot-actions").style.display = "none";
-  $("gallery-modal").classList.add("open");
-  history.pushState({ modal: true }, "", "#prop-photo");
-  renderGallery();
+  const p = state.properties.find(x => x.id === id); if (!p) return;
+  const photos = Array.isArray(p.photos) ? p.photos.filter(Boolean) : []; if (!photos.length) return;
+  state.modalIsProp = true; state.modalCode = null; state.modalPhotos = photos;
+  state.modalTitle = p.title || "प्रॉपर्टी फ़ोटो"; state.modalSub = p.location || "लखनऊ"; state.modalIdx = idx;
+  $("gm-foot-actions").style.display = "none"; $("gallery-modal").classList.add("open");
+  history.pushState({ modal: true }, "", "#prop-photo"); renderGallery();
 };
 
 // PROFILE SHEET
@@ -894,8 +916,7 @@ window.openProfileSheet = () => {
   $("pf-name").value = state.user.name || ""; $("pf-city").value = state.user.city || "";
   $("pf-mobile").value = fmtPhone(state.user.mobile) + " (Verified)";
   $("box-pf-name").classList.remove("error"); $("err-pf-name").classList.remove("show");
-  updateProfilePreview();
-  $("profile-sheet").classList.add("open");
+  updateProfilePreview(); $("profile-sheet").classList.add("open");
   history.pushState({ sheet: true }, "", "#profile");
 };
 window.closeProfileSheet = () => { if ($("profile-sheet").classList.contains("open")) { $("profile-sheet").classList.remove("open"); if (location.hash === "#profile") history.back(); } };
@@ -919,9 +940,36 @@ window.saveProfileName = async () => {
   closeProfileSheet(); showToast("✓ नाम अपडेट हो गया!");
 };
 
-// SIGNUP & PIN
+// === SIGNUP + AUTO-DETECT EXISTING ACCOUNT ===
 window.toggleEye = (id, btn) => { const inp = $(id); const s = inp.type === "password"; inp.type = s ? "text" : "password"; btn.textContent = s ? "🙈" : "👁"; };
-$("su-mobile").addEventListener("input", e => { e.target.value = e.target.value.replace(/\D/g,"").slice(0,10); if (e.target.value.length === 10) $("su-name").focus(); });
+$("su-mobile").addEventListener("input", async e => {
+  const val = e.target.value.replace(/\D/g,"").slice(0,10);
+  e.target.value = val;
+  $("su-existing-banner").classList.remove("show");
+  state.foundExistingUser = null;
+  if (val.length === 10 && navigator.onLine) {
+    try {
+      const snap = await getDoc(doc(db, "shop_users", val));
+      if (snap.exists()) {
+        const d = snap.data();
+        state.foundExistingUser = { mobile: val, name: d.name || "R Group", pin: d.pin || "1234", city: d.city || "", cart: d.cart, wish: d.wish, orderNote: d.orderNote };
+        $("su-existing-text").textContent = `✓ यह नंबर (${d.name || val}) पहले से रजिस्टर है!`;
+        $("su-existing-banner").classList.add("show");
+        return;
+      }
+    } catch {}
+    $("su-name").focus();
+  }
+});
+window.useExistingAccount = () => {
+  if (!state.foundExistingUser) return;
+  const u = state.foundExistingUser;
+  state.user = { mobile: u.mobile, name: u.name, pin: u.pin, city: u.city };
+  localStorage.setItem("rg_user", JSON.stringify(state.user));
+  restoreCloudData(u);
+  goScreen("pin");
+};
+
 $("su-pin").addEventListener("input", e => { e.target.value = e.target.value.replace(/\D/g,"").slice(0,4); $("warn-su-pin").classList.toggle("show", e.target.value.length === 4 && ["0000","1111","1234","2222","1212"].includes(e.target.value)); });
 $("su-pin2").addEventListener("input", e => { e.target.value = e.target.value.replace(/\D/g,"").slice(0,4); });
 const setErr = (b, e, on) => { $(b).classList.toggle("error", on); $(e).classList.toggle("show", on); };
@@ -935,19 +983,53 @@ window.handleSignup = async () => {
   setErr("box-su-pin2","err-su-pin2", pin !== pin2); if (pin !== pin2) ok = false;
   if (!ok) { vibrate([30,40,30]); return; }
   const btn = $("btn-signup"); btn.disabled = true; btn.textContent = "सेव हो रहा है...";
-  try { await setDoc(doc(db, "shop_users", mobile), { mobile, name, pin, blocked: false, createdAt: Date.now(), updatedAt: Date.now() }, { merge: true }); } catch {}
+  try { await setDoc(doc(db, "shop_users", mobile), { mobile, name, pin, blocked: false, cart: state.cart, wish: state.wish, createdAt: Date.now(), updatedAt: Date.now() }, { merge: true }); } catch {}
   state.user = { mobile, name, pin, city: "" }; localStorage.setItem("rg_user", JSON.stringify(state.user));
   btn.disabled = false; btn.textContent = "रजिस्टर करें →";
   vibrate(30); showToast(`रजिस्ट्रेशन हो गया, ${name}!`); goScreen("shop");
 };
 
+// === PIN SCREEN + DIRECT NUMBER LOOKUP ===
+$("lu-mobile").addEventListener("input", e => { e.target.value = e.target.value.replace(/\D/g,"").slice(0,10); setErr("box-lu-mobile","err-lu-mobile", false); });
+window.lookupAccountByNumber = async () => {
+  const mobile = $("lu-mobile").value.trim();
+  if (mobile.length !== 10) { $("err-lu-mobile").textContent = "10 अंक का सही मोबाइल नंबर डालें"; setErr("box-lu-mobile","err-lu-mobile", true); return; }
+  const btn = $("btn-lookup"); btn.disabled = true; btn.textContent = "खोजा जा रहा है...";
+  try {
+    const snap = await getDoc(doc(db, "shop_users", mobile));
+    if (snap.exists()) {
+      const d = snap.data();
+      state.user = { mobile, name: d.name || "R Group", pin: d.pin || "1234", city: d.city || "" };
+      localStorage.setItem("rg_user", JSON.stringify(state.user));
+      restoreCloudData(d);
+      btn.disabled = false; btn.textContent = "आगे बढ़ें (PIN डालें) →";
+      setupPinScreen();
+      return;
+    } else {
+      $("err-lu-mobile").textContent = "यह नंबर रजिस्टर नहीं मिला — कृपया नया रजिस्ट्रेशन करें";
+      setErr("box-lu-mobile","err-lu-mobile", true);
+    }
+  } catch {
+    $("err-lu-mobile").textContent = "इंटरनेट चेक करें और दोबारा कोशिश करें";
+    setErr("box-lu-mobile","err-lu-mobile", true);
+  }
+  btn.disabled = false; btn.textContent = "आगे बढ़ें (PIN डालें) →";
+};
+
 function setupPinScreen() {
   state.pinBuffer = ""; $("pin-status").textContent = ""; renderPinDots();
   if (state.user) {
+    $("pin-lookup-box").style.display = "none";
+    $("pin-keypad-wrap").style.display = "block";
     $("pin-greeting").textContent = `${getGreeting()}, ${state.user.name}`;
     $("pin-avatar").textContent = state.user.name[0].toUpperCase();
     $("pin-masked-mobile").textContent = fmtPhone(state.user.mobile);
-  } else { $("pin-greeting").textContent = `${getGreeting()}, R Group`; $("pin-avatar").textContent = "R"; $("pin-masked-mobile").textContent = "डेमो PIN: 1234"; }
+  } else {
+    $("pin-lookup-box").style.display = "block";
+    $("pin-keypad-wrap").style.display = "none";
+    setErr("box-lu-mobile","err-lu-mobile", false);
+    setTimeout(() => $("lu-mobile").focus(), 100);
+  }
 }
 function renderPinDots(cls = "") {
   document.querySelectorAll("#pin-dots .pin-dot").forEach((d,i) => { d.className = "pin-dot"; if (i < state.pinBuffer.length) d.classList.add("filled"); if (cls) d.classList.add(cls); });
@@ -956,7 +1038,7 @@ function renderPinDots(cls = "") {
 window.togglePinShow = () => { state.showPin = !state.showPin; $("btn-show-pin").textContent = state.showPin ? "🙈" : "👁"; renderPinDots(); };
 window.pressPin = (d) => { if (Date.now() < state.lockUntil || state.pinBuffer.length >= 4) return; vibrate(14); state.pinBuffer += d; renderPinDots(); if (state.pinBuffer.length === 4) setTimeout(verifyPin, 140); };
 window.backspacePin = () => { state.pinBuffer = state.pinBuffer.slice(0,-1); renderPinDots(); };
-window.addEventListener("keydown", e => { if (!$("screen-pin").classList.contains("active")) return; if (/^\d$/.test(e.key)) window.pressPin(e.key); if (e.key === "Backspace") window.backspacePin(); });
+window.addEventListener("keydown", e => { if (!$("screen-pin").classList.contains("active") || !state.user) return; if (/^\d$/.test(e.key)) window.pressPin(e.key); if (e.key === "Backspace") window.backspacePin(); });
 
 async function verifyPin() {
   let expected = state.user ? state.user.pin : "1234";
@@ -968,6 +1050,7 @@ async function verifyPin() {
         if (d.blocked) { $("pin-status").textContent = "अकाउंट बंद है — संपर्क करें"; state.pinBuffer = ""; renderPinDots(); return; }
         if (d.pin) expected = d.pin; if (d.name) state.user.name = d.name; if (d.city !== undefined) state.user.city = d.city;
         state.user.pin = expected; localStorage.setItem("rg_user", JSON.stringify(state.user));
+        restoreCloudData(d);
       }
     } catch {}
   }
@@ -982,7 +1065,7 @@ async function verifyPin() {
 }
 
 window.lockApp = () => goScreen("pin");
-window.switchAccount = () => { localStorage.removeItem("rg_user"); state.user = null; goScreen("signup"); };
+window.switchAccount = () => { localStorage.removeItem("rg_user"); state.user = null; goScreen("pin"); };
 window.openWhatsAppHelp = () => window.open(`https://wa.me/${WHATSAPP_NUMBER}`, "_blank");
 window.forgotPinWhatsApp = () => window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(state.user ? `PIN: +91${state.user.mobile}` : "PIN")}`, "_blank");
 
@@ -1009,10 +1092,11 @@ window.toggleWish = (code) => {
   const idx = state.wish.indexOf(code);
   if (idx > -1) { state.wish.splice(idx, 1); showToast(`${code} सेव से हटाया`); }
   else { state.wish.push(code); showToast(`❤️ ${code} सेव हो गया`); }
-  localStorage.setItem("rg_wish", JSON.stringify(state.wish)); renderShop();
+  localStorage.setItem("rg_wish", JSON.stringify(state.wish));
+  syncCartToCloud();
+  renderShop();
 };
 
-// === 5. STOCK ALERTS (Matches handover schema: { code, name, mobile, createdAt }) ===
 window.requestStockAlert = async (code) => {
   if (!state.user) { showToast("पहले लॉगिन करें"); return; }
   try {
@@ -1073,7 +1157,7 @@ window.renderShop = () => {
 };
 
 function getCartBreakdown() { const c = { AJ:0, CS:0, HA:0 }; Object.keys(state.cart).forEach(k => c[k.slice(0,2)]++); return c; }
-function saveCart() { localStorage.setItem("rg_cart", JSON.stringify(state.cart)); updateCartUI(); }
+function saveCart() { localStorage.setItem("rg_cart", JSON.stringify(state.cart)); updateCartUI(); syncCartToCloud(); }
 function updateCartUI() {
   const count = Object.keys(state.cart).length, c = getCartBreakdown(), bd = `AJ:${c.AJ} • CS:${c.CS} • HA:${c.HA}`;
   if ($("bnav-cart-badge")) { $("bnav-cart-badge").textContent = count; $("bnav-cart-badge").classList.toggle("show", count > 0); }
@@ -1103,62 +1187,33 @@ window.changeQty = (code, delta) => {
 };
 window.changeUnit = (code, unit) => { if (state.cart[code]) { state.cart[code].unit = unit; saveCart(); } };
 
-// GALLERY WITH SWIPE & THUMBNAIL STRIP
+// GALLERY
 let touchStartX = 0;
 $("gm-stage").addEventListener("touchstart", e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
-$("gm-stage").addEventListener("touchend", e => {
-  const diff = e.changedTouches[0].screenX - touchStartX;
-  if (Math.abs(diff) > 45) window.stepPhoto(diff < 0 ? 1 : -1);
-}, { passive: true });
+$("gm-stage").addEventListener("touchend", e => { const diff = e.changedTouches[0].screenX - touchStartX; if (Math.abs(diff) > 45) window.stepPhoto(diff < 0 ? 1 : -1); }, { passive: true });
 
 window.openGallery = (code) => {
   const p = PRODUCTS.find(x => x.code === code); if (!p) return;
-  state.modalIsProp = false;
-  state.modalCode = code;
-  state.modalPhotos = p.photos || [];
-  state.modalTitle = p.name ? `${p.code} — ${p.name}` : p.code;
-  state.modalSub = CATS[p.cat].name;
-  state.modalIdx = 0;
-  $("gm-foot-actions").style.display = "flex";
-  $("gallery-modal").classList.add("open");
-  history.pushState({ modal: true }, "", "#preview");
-  renderGallery();
+  state.modalIsProp = false; state.modalCode = code; state.modalPhotos = p.photos || [];
+  state.modalTitle = p.name ? `${p.code} — ${p.name}` : p.code; state.modalSub = CATS[p.cat].name; state.modalIdx = 0;
+  $("gm-foot-actions").style.display = "flex"; $("gallery-modal").classList.add("open");
+  history.pushState({ modal: true }, "", "#preview"); renderGallery();
 };
-window.closeGallery = () => {
-  if ($("gallery-modal").classList.contains("open")) {
-    $("gallery-modal").classList.remove("open");
-    if (location.hash === "#preview" || location.hash === "#prop-photo") history.back();
-  }
-};
-window.stepPhoto = (dir) => {
-  const t = state.modalPhotos.length || 3;
-  state.modalIdx = (state.modalIdx + dir + t) % t;
-  renderGallery();
-};
+window.closeGallery = () => { if ($("gallery-modal").classList.contains("open")) { $("gallery-modal").classList.remove("open"); if (location.hash === "#preview" || location.hash === "#prop-photo") history.back(); } };
+window.stepPhoto = (dir) => { const t = state.modalPhotos.length || 3; state.modalIdx = (state.modalIdx + dir + t) % t; renderGallery(); };
 window.jumpPhoto = (idx) => { state.modalIdx = idx; renderGallery(); };
 function renderGallery() {
-  const photos = state.modalPhotos || [];
-  const t = photos.length || (state.modalIsProp ? 1 : 3);
-  const url = photos[state.modalIdx];
+  const photos = state.modalPhotos || [], t = photos.length || (state.modalIsProp ? 1 : 3), url = photos[state.modalIdx];
   $("gm-code").textContent = state.modalTitle || state.modalCode || "";
   $("gm-cat").textContent = `${state.modalSub} • फ़ोटो ${state.modalIdx+1}/${t}`;
-  $("gm-content").innerHTML = url
-    ? `<img src="${url}" onclick="this.classList.toggle('zoomed')" alt="photo" />`
-    : `<div><div style="font-size:48px; margin-bottom:10px;">🖼️</div><div>फ़ोटो उपलब्ध नहीं</div></div>`;
-  $("gm-thumbs").innerHTML = Array.from({ length: t }, (_, i) => {
-    const tu = photos[i];
-    return `<div class="gm-thumb ${i===state.modalIdx?'active':''}" onclick="jumpPhoto(${i})">${tu ? `<img src="${tu}" />` : "🖼️"}</div>`;
-  }).join("");
+  $("gm-content").innerHTML = url ? `<img src="${url}" onclick="this.classList.toggle('zoomed')" alt="photo" />` : `<div><div style="font-size:48px; margin-bottom:10px;">🖼️</div><div>फ़ोटो उपलब्ध नहीं</div></div>`;
+  $("gm-thumbs").innerHTML = Array.from({ length: t }, (_, i) => `<div class="gm-thumb ${i===state.modalIdx?'active':''}" onclick="jumpPhoto(${i})">${photos[i] ? `<img src="${photos[i]}" />` : "🖼️"}</div>`).join("");
   if (!state.modalIsProp) updateGalleryBtn();
 }
 function updateGalleryBtn() {
   if (!state.modalCode) return;
   const p = PRODUCTS.find(x => x.code === state.modalCode);
-  if (p && p.inStock === false) {
-    $("gm-add-btn").textContent = "स्टॉक खत्म";
-    $("gm-add-btn").className = "btn-outline";
-    return;
-  }
+  if (p && p.inStock === false) { $("gm-add-btn").textContent = "स्टॉक खत्म"; $("gm-add-btn").className = "btn-outline"; return; }
   const added = !!state.cart[state.modalCode];
   $("gm-add-btn").textContent = added ? "✓ जुड़ा हुआ (हटाएं)" : "+ जोड़ें";
   $("gm-add-btn").className = added ? "btn-emerald" : "btn-primary";
@@ -1217,7 +1272,7 @@ window.renderCart = () => {
           </div>
           <button class="rm-btn" onclick="removeCartItem('${code}')">×</button>
         </div>
-        <input id="note-${code}" class="note-mini" placeholder="इस आइटम के लिए नोट (वैकल्पिक)" value="${(it.note||"").replace(/"/g,'&quot;')}" oninput="state.cart['${code}'].note=this.value; localStorage.setItem('rg_cart', JSON.stringify(state.cart));" />
+        <input id="note-${code}" class="note-mini" placeholder="इस आइटम के लिए नोट (वैकल्पिक)" value="${(it.note||"").replace(/"/g,'&quot;')}" oninput="state.cart['${code}'].note=this.value; localStorage.setItem('rg_cart', JSON.stringify(state.cart)); syncCartToCloud();" />
         <div class="quick-note-chips">
           <button class="qn-chip" onclick="appendNote('${code}','मिक्स कलर')">+ मिक्स कलर</button>
           <button class="qn-chip" onclick="appendNote('${code}','जल्दी भेजें')">+ जल्दी भेजें</button>
@@ -1225,14 +1280,14 @@ window.renderCart = () => {
       </div>`;
     });
   });
-  html += `<div class="card" style="margin-top:14px;"><label style="display:block;font-size:12px;font-weight:700;color:var(--gold-soft);margin-bottom:6px;">ऑर्डर नोट (वैकल्पिक)</label><div class="input-box"><textarea placeholder="जैसे: जल्दी पैक करवा देना" oninput="state.orderNote=this.value; localStorage.setItem('rg_order_note', this.value);">${state.orderNote}</textarea></div></div>
+  html += `<div class="card" style="margin-top:14px;"><label style="display:block;font-size:12px;font-weight:700;color:var(--gold-soft);margin-bottom:6px;">ऑर्डर नोट (वैकल्पिक)</label><div class="input-box"><textarea placeholder="जैसे: जल्दी पैक करवा देना" oninput="state.orderNote=this.value; localStorage.setItem('rg_order_note', this.value); syncCartToCloud();">${state.orderNote}</textarea></div></div>
   <div style="margin-top:12px;"><button class="btn-outline" onclick="goScreen('shop')">+ और आइटम जोड़ें</button></div></div>`;
   wrap.innerHTML = html; updateCartUI();
 };
 window.appendNote = (code, txt) => {
   const cur = (state.cart[code].note || "").trim();
   state.cart[code].note = cur ? `${cur}, ${txt}` : txt;
-  localStorage.setItem("rg_cart", JSON.stringify(state.cart));
+  saveCart();
   const el = $("note-" + code); if (el) el.value = state.cart[code].note;
 };
 window.removeCartItem = (code) => { const b = state.cart[code]; delete state.cart[code]; saveCart(); renderCart(); showToast(`${code} हटाया गया`, "वापस लाएं", () => { state.cart[code] = b; saveCart(); renderCart(); }); };
@@ -1278,7 +1333,7 @@ window.placeOrder = async () => {
   $("confirm-order-id").textContent = orderId;
   $("checkout-form-wrap").style.display = "none"; $("checkout-confirm-wrap").style.display = "block";
   state.cart = {}; state.orderNote = ""; localStorage.removeItem("rg_cart"); localStorage.removeItem("rg_order_note");
-  updateCartUI(); vibrate(40);
+  saveCart(); vibrate(40);
 };
 window.sendOrderWhatsApp = () => {
   if (!state.lastOrder) return;
@@ -1287,7 +1342,7 @@ window.sendOrderWhatsApp = () => {
   window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`*नया ऑर्डर — R Group*\nOrder ID: ${o.orderId}\nनाम: ${o.name}\nमोबाइल: +91${o.mobile}\nपता: ${o.addr} ${o.pincode}\n*आइटम (${o.items.length}):*\n${itemsText}`)}`, "_blank");
 };
 
-// MY ORDERS (Includes biltyNo, trackUrl, packingPhoto, boxInfo)
+// MY ORDERS
 function getMyOrdersList() {
   const myMobile = state.user ? state.user.mobile : null;
   return state.allOrders.filter(o => state.myOrderIds.includes(o.orderId || o.id) || (myMobile && o.mobile === myMobile)).sort((a,b) => (b.createdAt||0) - (a.createdAt||0));
