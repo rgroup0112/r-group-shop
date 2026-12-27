@@ -1,4 +1,4 @@
-name: Build R Group Shop APK
+name: Build R Group APK
 
 on:
   push:
@@ -39,7 +39,7 @@ jobs:
         run: |
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android @capacitor/app
-          npx cap init "R Group Shop" "com.rgroup.shop" --web-dir www
+          npx cap init "R Group" "com.rgroup.shop" --web-dir www
           npx cap add android
 
       - name: Configure Capacitor to load live URL
@@ -47,7 +47,7 @@ jobs:
           cat << 'EOF' > capacitor.config.json
           {
             "appId": "com.rgroup.shop",
-            "appName": "R Group Shop",
+            "appName": "R Group",
             "webDir": "www",
             "server": {
               "url": "https://rgroup0112.github.io/r-group-shop/",
@@ -57,6 +57,19 @@ jobs:
           }
           EOF
           npx cap sync android
+
+      - name: Set App Name to R Group
+        run: |
+          STRINGS="android/app/src/main/res/values/strings.xml"
+          cat << 'EOF' > "$STRINGS"
+          <?xml version='1.0' encoding='utf-8'?>
+          <resources>
+              <string name="app_name">R Group</string>
+              <string name="title_activity_main">R Group</string>
+              <string name="package_name">com.rgroup.shop</string>
+              <string name="custom_url_scheme">com.rgroup.shop</string>
+          </resources>
+          EOF
 
       - name: Enable Hardware Back Button in MainActivity
         run: |
@@ -86,24 +99,26 @@ jobs:
           }
           EOF
 
-      - name: Copy app icon if present
+      - name: Copy R Group logo as app icon
         run: |
           if [ -f icon.png ]; then
             for dir in mipmap-mdpi mipmap-hdpi mipmap-xhdpi mipmap-xxhdpi mipmap-xxxhdpi; do
               mkdir -p "android/app/src/main/res/$dir"
               cp icon.png "android/app/src/main/res/$dir/ic_launcher.png"
               cp icon.png "android/app/src/main/res/$dir/ic_launcher_round.png"
+              cp icon.png "android/app/src/main/res/$dir/ic_launcher_foreground.png"
             done
           fi
 
-      - name: Build Debug APK
+      - name: Build APK and rename to R-Group.apk
         working-directory: android
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk ../R-Group.apk
 
-      - name: Upload APK artifact
+      - name: Upload R Group APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: r-group-shop-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: R-Group
+          path: R-Group.apk
