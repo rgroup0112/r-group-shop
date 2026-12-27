@@ -99,14 +99,16 @@ jobs:
           }
           EOF
 
-      - name: Copy R Group logo as app icon
+      - name: Resize and center R Group logo as app icon
         run: |
           if [ -f icon.png ]; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick
+            convert icon.png -resize 140x140 -background "#0f0f12" -gravity center -extent 192x192 /tmp/icon_192.png
             for dir in mipmap-mdpi mipmap-hdpi mipmap-xhdpi mipmap-xxhdpi mipmap-xxxhdpi; do
               mkdir -p "android/app/src/main/res/$dir"
-              cp icon.png "android/app/src/main/res/$dir/ic_launcher.png"
-              cp icon.png "android/app/src/main/res/$dir/ic_launcher_round.png"
-              cp icon.png "android/app/src/main/res/$dir/ic_launcher_foreground.png"
+              cp /tmp/icon_192.png "android/app/src/main/res/$dir/ic_launcher.png"
+              cp /tmp/icon_192.png "android/app/src/main/res/$dir/ic_launcher_round.png"
+              cp /tmp/icon_192.png "android/app/src/main/res/$dir/ic_launcher_foreground.png"
             done
           fi
 
